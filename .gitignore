@@ -10,3 +10,4 @@ data/*.sqlite
 data/*.sqlite-*
 *.log
 *.tsbuildinfo
+.vercel
