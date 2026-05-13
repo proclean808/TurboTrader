@@ -22,14 +22,21 @@
     "PERPLEXITY_MCP_URL",
     "PERPLEXITY_MCP_ENABLED",
     "MCP_ALLOWED_ENDPOINTS",
-    "MCP_CODE_ALLOWLIST"
+    "MCP_CODE_ALLOWLIST",
+    "TRADINGVIEW_DATAFEED_URL",
+    "TRADINGVIEW_DATAFEED_TOKEN",
+    "NEXT_PUBLIC_TRADINGVIEW_SYMBOL",
+    "VERCEL",
+    "VERCEL_ENV",
+    "VERCEL_URL"
   ],
   "globalPassThroughEnv": [
     "HOME",
     "PATH",
     "SHELL",
     "PWD",
-    "MAX_MCP_OUTPUT_TOKENS"
+    "MAX_MCP_OUTPUT_TOKENS",
+    "CI"
   ],
   "tasks": {
     "clean": {
@@ -51,7 +58,9 @@
         "^build"
       ],
       "outputs": [
-        "dist/**"
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
       ]
     },
     "dev": {
