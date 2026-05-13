@@ -1,0 +1,20 @@
+{
+  "name": "turbotrader-agent-terminal",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "start": "pnpm --filter @turbotrader/terminal-ui start",
+    "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "turbo": "latest",
+    "typescript": "latest",
+    "tsx": "latest"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.turbo/
+.env
+data/*.sqlite
+data/*.sqlite-*
+*.log
+*.tsbuildinfo

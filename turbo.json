@@ -1,0 +1,68 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "envMode": "strict",
+  "concurrency": "75%",
+  "globalDependencies": [
+    ".env",
+    ".env.local",
+    "tsconfig.base.json",
+    ".mcp.json",
+    "AGENTS.md",
+    "agents/**/*.agent.md"
+  ],
+  "globalEnv": [
+    "NODE_ENV",
+    "REDIS_URL",
+    "MEMBRAIN_NAMESPACE",
+    "MEMBRAIN_MODE",
+    "AGENT_CONFIG_DIR",
+    "LOCAL_DB_PATH",
+    "PERPLEXITY_API_KEY",
+    "PERPLEXITY_MCP_URL",
+    "PERPLEXITY_MCP_ENABLED",
+    "MCP_ALLOWED_ENDPOINTS",
+    "MCP_CODE_ALLOWLIST"
+  ],
+  "globalPassThroughEnv": [
+    "HOME",
+    "PATH",
+    "SHELL",
+    "PWD",
+    "MAX_MCP_OUTPUT_TOKENS"
+  ],
+  "tasks": {
+    "clean": {
+      "cache": false
+    },
+    "lint": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "check-types": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": []
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "start": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": false
+    }
+  }
+}

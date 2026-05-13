@@ -1,0 +1,22 @@
+{
+  "name": "@turbotrader/cache",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/membrain.js",
+  "types": "dist/membrain.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/membrain.ts",
+    "check-types": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "ioredis": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "tsx": "latest"
+  }
+}
+
