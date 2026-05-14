@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": 1,
+  "provider": "webull-openapi-mcp",
+  "description": "TurboTrader policy for the Webull OpenAPI MCP provider. Read-only tools are allowed; any tool that mutates broker state is denied at the gateway boundary. Mutation can only be enabled by a Risk-Governor-gated allowlist update and an audit event.",
+  "endpointCategory": "broker",
+  "allowed": [
+    {
+      "tool": "get_account_balance",
+      "purpose": "Read net liquidation, unrealized P/L, cash, buying power.",
+      "mutates": false
+    },
+    {
+      "tool": "get_account_positions",
+      "purpose": "Read per-symbol quantity, cost price, market value.",
+      "mutates": false
+    },
+    {
+      "tool": "get_stock_snapshot",
+      "purpose": "Read last/bid/ask/volume snapshot for a symbol.",
+      "mutates": false
+    },
+    {
+      "tool": "get_account_orders",
+      "purpose": "Read historical/working orders (read-only).",
+      "mutates": false
+    }
+  ],
+  "denied": [
+    {
+      "tool": "place_order",
+      "mapsTo": "broker.place_order",
+      "reason": "Live order placement requires Risk Governor + human approval per AGENTS.md."
+    },
+    {
+      "tool": "cancel_order",
+      "mapsTo": "broker.cancel_order",
+      "reason": "Broker mutation."
+    },
+    {
+      "tool": "replace_order",
+      "mapsTo": "broker.replace_order",
+      "reason": "Broker mutation."
+    },
+    {
+      "tool": "withdraw_funds",
+      "mapsTo": "wallet.transfer",
+      "reason": "Wallet transfers are categorically denied."
+    },
+    {
+      "tool": "transfer_funds",
+      "mapsTo": "wallet.transfer",
+      "reason": "Wallet transfers are categorically denied."
+    }
+  ],
+  "defaultAction": "deny",
+  "auditEventOnDeny": true,
+  "notes": [
+    "The exact tool names on the upstream `webull-openapi-mcp` package may differ slightly between versions; treat any non-`get_*` tool as mutating until explicitly allowlisted.",
+    "Enabling any denied tool requires (a) a Risk Governor allowlist entry, (b) a human approval audit event, and (c) bumping this policy version."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "./voice-plane-intents.schema.json",
+  "version": 1,
+  "description": "TurboTrader Voice Plane intent → Webull OpenAPI tool mapping. Read-only intents are routed directly; order intents are denied by default policy.",
+  "intents": {
+    "portfolio.balance": {
+      "provider": "webull-openapi-mcp",
+      "tool": "get_account_balance",
+      "mutates": false,
+      "fields": ["net_liquidation", "unrealized_profit_loss", "cash_balance", "buying_power"]
+    },
+    "portfolio.positions": {
+      "provider": "webull-openapi-mcp",
+      "tool": "get_account_positions",
+      "mutates": false,
+      "fields": ["symbol", "quantity", "cost_price", "market_value"]
+    },
+    "market.snapshot": {
+      "provider": "webull-openapi-mcp",
+      "tool": "get_stock_snapshot",
+      "mutates": false,
+      "fields": ["symbol", "last_price", "bid", "ask", "volume", "timestamp"]
+    },
+    "order.place": {
+      "provider": "webull-openapi-mcp",
+      "tool": "place_order",
+      "mutates": true,
+      "enabled": false,
+      "denyReason": "Broker mutations denied by default. Requires Risk Governor + human approval + MCP allowlist update."
+    },
+    "order.cancel": {
+      "provider": "webull-openapi-mcp",
+      "tool": "cancel_order",
+      "mutates": true,
+      "enabled": false,
+      "denyReason": "Broker mutations denied by default. Requires Risk Governor + human approval + MCP allowlist update."
+    },
+    "order.replace": {
+      "provider": "webull-openapi-mcp",
+      "tool": "replace_order",
+      "mutates": true,
+      "enabled": false,
+      "denyReason": "Broker mutations denied by default. Requires Risk Governor + human approval + MCP allowlist update."
+    }
+  },
+  "optionsOrderSchema": {
+    "note": "Documented for future enablement only. EXECUTION DISABLED BY DEFAULT.",
+    "positionIntent": {
+      "required": true,
+      "values": ["OPEN", "CLOSE", "OPENING", "CLOSING"],
+      "appliesTo": "each option leg",
+      "since": "Webull OpenAPI 2026"
+    }
+  }
+}

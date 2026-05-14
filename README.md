@@ -259,6 +259,49 @@ their current readiness.
 | `NEXT_PUBLIC_TRADINGVIEW_SYMBOL` | optional | Symbol for the embedded chart, e.g. `NASDAQ:AAPL`. |
 | `TRADINGVIEW_DATAFEED_URL` | optional | Licensed datafeed URL. Without this the marketdata route fails closed. |
 | `TRADINGVIEW_DATAFEED_TOKEN` | optional | Bearer token for the licensed datafeed. |
+| `WEBULL_APP_KEY` | conditional | Required for the Webull OpenAPI / MCP integration. |
+| `WEBULL_APP_SECRET` | conditional | Required for the Webull OpenAPI / MCP integration. |
+| `WEBULL_ACCOUNT_ID` | conditional | Required for the Webull OpenAPI / MCP integration. |
+| `WEBULL_REGION` | optional | Webull region code, default `us`. |
+| `WEBULL_MCP_BASE_URL` | optional | Override the upstream Webull OpenAPI base URL. |
+| `WEBULL_MCP_PACKAGE` | optional | `uvx` package name, default `webull-openapi-mcp`. |
+
+## Webull OpenAPI / MCP integration (read-only)
+
+TurboTrader can read account balance and positions from Webull via the
+`webull-openapi-mcp` provider. The integration is **read-only by
+policy** — broker mutation tools (`place_order`, `cancel_order`,
+`replace_order`, `withdraw_funds`, `transfer_funds`) are denied by the
+gateway regardless of what the upstream provider exposes.
+
+### Termux quick start
+
+```bash
+# one-time prerequisites (python, git, curl, openssh, uv/uvx)
+bash scripts/termux-webull-runner.sh provision
+
+# auth handshake — approve on the Webull phone app when the
+# pending prompt appears
+bash scripts/termux-webull-runner.sh auth
+
+# (optional, separate shell) start the Webull MCP server
+bash scripts/termux-webull-runner.sh serve
+# equivalent to: uvx webull-openapi-mcp serve --env-file .env
+
+# read-only ledger sync (net liquidation, unrealized P/L, positions)
+bash scripts/termux-webull-runner.sh sync
+```
+
+The Python ledger lives at `scripts/webull_engine.py` and only calls
+`get_account_balance` and `get_account_positions`.
+
+Full setup, the auth-pending behaviour, troubleshooting when no pending
+prompt appears, and the Voice Plane intent mapping live in:
+
+- [`docs/webull-openapi.md`](docs/webull-openapi.md)
+- [`docs/voice-plane-intents.md`](docs/voice-plane-intents.md)
+- [`config/voice-plane-intents.json`](config/voice-plane-intents.json)
+- [`config/webull-mcp-policy.json`](config/webull-mcp-policy.json)
 
 ## Vercel deployment notes
 
